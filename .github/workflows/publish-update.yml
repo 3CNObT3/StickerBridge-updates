@@ -2,6 +2,9 @@ name: publish-update
 
 # Manually publish a new app update: verify APK sha256 + bump version.json.
 # Safe: computes sha256 from the actual uploaded asset; no secrets touched.
+# Emits a STABLE-named `StickerBridge.apk` asset so
+# https://github.com/3CNObT3/StickerBridge-updates/releases/latest/download/StickerBridge.apk
+# never goes stale. (version.json `apkUrl` pins the exact versioned release + sha256.)
 
 on:
   workflow_dispatch:
@@ -32,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download APK + recompute sha256 + update version.json
+      - name: Download APK + recompute sha256 + update version.json + stable asset
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -43,12 +46,15 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           gh release download $env:TAG -p '*.apk' -D .
-          $apk = Get-ChildItem -Filter '*.apk' | Select-Object -First 1
+          $apk = @(Get-ChildItem -Filter '*.apk' | Where-Object { $_.Name -ne 'StickerBridge.apk' })[0]
+          if (-not $apk) { $apk = Get-ChildItem -Filter '*.apk' | Select-Object -First 1 }
           $sha = (Get-FileHash $apk.FullName -Algorithm SHA256).Hash.ToLower()
+          Copy-Item $apk.FullName 'StickerBridge.apk' -Force
+          gh release upload $env:TAG (Join-Path (Get-Location) 'StickerBridge.apk') --clobber
           $v = Get-Content version.json -Raw | ConvertFrom-Json
           $v.versionCode = [int]$env:VC
           $v.versionName = $env:VN
-          $v.apkUrl = "https://github.com/$env:REPO/releases/download/$env:TAG/$($apk.Name)"
+          $v.apkUrl = "https://github.com/$env:REPO/releases/download/$env:TAG/StickerBridge.apk"
           $v.sha256 = $sha
           $v.minSdk = 24
           if ($env:CHANGELOG) { $v.changelog = $env:CHANGELOG }
