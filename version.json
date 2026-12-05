@@ -1,8 +1,8 @@
 {
-    "changelog":  "Repo self-update (direct) + individual sticker delete.",
-    "versionName":  "0.2.1",
-    "minSdk":  24,
-    "sha256":  "5ef5d43a6649991ee073e43069bb4c806fd8a9d5a8600bc725aad4a5fb6bc448",
-    "versionCode":  3,
-    "apkUrl":  "https://github.com/3CNObT3/StickerBridge-updates/releases/download/v0.2.1/StickerBridge-0.2.1.apk"
+  "changelog": "Repo self-update (direct) + individual sticker delete.",
+  "versionName": "0.2.1",
+  "minSdk": 24,
+  "sha256": "e06fbac1589a97e4285e505ff11bb2a3431d05976da7fe7bfa303b71fb5c576f",
+  "versionCode": 3,
+  "apkUrl": "https://github.com/3CNObT3/StickerBridge-updates/releases/download/v0.2.1/StickerBridge-0.2.1.apk"
 }
