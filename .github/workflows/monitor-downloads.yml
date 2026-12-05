@@ -1,0 +1,26 @@
+name: monitor-downloads
+
+on:
+  schedule:
+    - cron: '0 12 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect download counts -> downloads.json
+        shell: pwsh
+        run: ./monitor/downloads-stats.ps1 -Repo ${{ github.repository }} -Out downloads.json
+      - name: Commit downloads.json
+        shell: bash
+        run: |
+          git config user.name "downloads-monitor"
+          git config user.email "downloads-monitor@users.noreply.github.com"
+          git add downloads.json
+          git commit -m "chore: update downloads.json" || true
+          git push

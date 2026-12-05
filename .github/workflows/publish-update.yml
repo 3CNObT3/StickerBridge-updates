@@ -1,0 +1,63 @@
+name: publish-update
+
+# Manually publish a new app update: verify APK sha256 + bump version.json.
+# Safe: computes sha256 from the actual uploaded asset; no secrets touched.
+
+on:
+  workflow_dispatch:
+    inputs:
+      versionCode:
+        description: 'versionCode (must be > current)'
+        required: true
+        type: number
+      versionName:
+        description: 'versionName (e.g. 0.2.2)'
+        required: true
+        type: string
+      releaseTag:
+        description: 'GitHub Release tag containing the .apk asset (e.g. v0.2.2)'
+        required: true
+        type: string
+      changelog:
+        description: 'changelog'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download APK + recompute sha256 + update version.json
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VC: ${{ inputs.versionCode }}
+          VN: ${{ inputs.versionName }}
+          TAG: ${{ inputs.releaseTag }}
+          CHANGELOG: ${{ inputs.changelog }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh release download $env:TAG -p '*.apk' -D .
+          $apk = Get-ChildItem -Filter '*.apk' | Select-Object -First 1
+          $sha = (Get-FileHash $apk.FullName -Algorithm SHA256).Hash.ToLower()
+          $v = Get-Content version.json -Raw | ConvertFrom-Json
+          $v.versionCode = [int]$env:VC
+          $v.versionName = $env:VN
+          $v.apkUrl = "https://github.com/$env:REPO/releases/download/$env:TAG/$($apk.Name)"
+          $v.sha256 = $sha
+          $v.minSdk = 24
+          if ($env:CHANGELOG) { $v.changelog = $env:CHANGELOG }
+          ($v | ConvertTo-Json -Depth 5) | Set-Content version.json -Encoding utf8
+      - name: Commit version.json
+        shell: bash
+        run: |
+          git config user.name "publish-update"
+          git config user.email "publish-update@users.noreply.github.com"
+          git add version.json
+          git commit -m "publish-update ${{ inputs.versionName }} (versionCode=${{ inputs.versionCode }})" || true
+          git push

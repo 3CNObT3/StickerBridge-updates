@@ -1,0 +1,17 @@
+name: watch-releases
+
+on:
+  release:
+    types: [published, created]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Watch latest release + assets
+        shell: pwsh
+        run: ./monitor/watch-releases.ps1 -Repo ${{ github.repository }}
