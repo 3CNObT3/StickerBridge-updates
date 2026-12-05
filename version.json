@@ -1,7 +1,7 @@
 {
   "versionCode": 5,
   "versionName": "0.2.3",
-  "apkUrl": "https://github.com/3CNObT3/StickerBridge-updates/releases/download/v0.2.3/StickerBridge-0.2.3.apk",
+  "apkUrl": "https://github.com/3CNObT3/StickerBridge-updates/releases/latest/download/StickerBridge.apk",
   "sha256": "42733f6ec13deaead2819a4ad05f3ac962a348010827a00688c8471ab465b756",
   "minSdk": 24,
   "changelog": "- Release-notes update prompt with Later / Update now.\n- Backup export + re-import of all stickers via a backup zip (export all, share, restore).\n- Fixed in-app update install: the updater's cached APK location is now exposed to the FileProvider, so updates install on the first try.",
