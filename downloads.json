@@ -1,6 +1,6 @@
 {
   "repo": "3CNObT3/StickerBridge-updates",
-  "generated": "2026-12-12T06:33:31.8798771Z",
+  "generated": "2026-12-13T04:55:46.6975520Z",
   "assets": [
     {
       "release": "v0.2.3",
@@ -12,7 +12,7 @@
       "release": "v0.2.3",
       "asset": "StickerBridge.apk",
       "size": 2830358,
-      "download_count": 44
+      "download_count": 47
     },
     {
       "release": "v0.2.2",
@@ -33,5 +33,5 @@
       "download_count": 22
     }
   ],
-  "total_downloads": 131
+  "total_downloads": 134
 }
