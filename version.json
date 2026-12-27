@@ -1,12 +1,12 @@
 {
-  "versionCode": 5,
-  "versionName": "0.2.3",
+  "versionCode": 6,
+  "versionName": "0.2.4",
   "apkUrl": "https://github.com/3CNObT3/StickerBridge-updates/releases/latest/download/StickerBridge.apk",
-  "sha256": "42733f6ec13deaead2819a4ad05f3ac962a348010827a00688c8471ab465b756",
+  "sha256": "7e3168f392ca05ebdd69c8ae2d7f70428c8b2167ab1e1c52586c17b23bd27a2e",
   "minSdk": 24,
-  "changelog": "- Release-notes update prompt with Later / Update now.\n- Backup export + re-import of all stickers via a backup zip (export all, share, restore).\n- Fixed in-app update install: the updater's cached APK location is now exposed to the FileProvider, so updates install on the first try.",
+  "changelog": "- Raised the per-sticker output cap from 100 KB (static) / 500 KB (animated) to 1 MB each, so larger stickers convert instead of being rejected.",
   "previous": {
-    "versionName": "0.2.2",
-    "changelog": "Automatic app-start update check + ask before download; versionCode=4."
+    "versionName": "0.2.3",
+    "changelog": "Release-notes update prompt with Later / Update now.\n- Backup export + re-import of all stickers via a backup zip (export all, share, restore).\n- Fixed in-app update install: the updater's cached APK location is now exposed to the FileProvider, so updates install on the first try."
   }
 }
