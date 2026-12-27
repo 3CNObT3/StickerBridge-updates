@@ -7,6 +7,6 @@
   "changelog": "- Raised the per-sticker output cap from 100 KB (static) / 500 KB (animated) to 1 MB each, so larger stickers convert instead of being rejected.",
   "previous": {
     "versionName": "0.2.3",
-    "changelog": "Release-notes update prompt with Later / Update now.\n- Backup export + re-import of all stickers via a backup zip (export all, share, restore).\n- Fixed in-app update install: the updater's cached APK location is now exposed to the FileProvider, so updates install on the first try."
+    "changelog": "- Release-notes update prompt with Later / Update now.\n- Fixed in-app update install: the updater's cached APK location is now exposed to the FileProvider, so updates install on the first try."
   }
 }
