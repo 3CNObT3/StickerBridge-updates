@@ -1,12 +1,12 @@
 {
-  "versionCode": 14,
-  "versionName": "0.2.12",
+  "versionCode": 15,
+  "versionName": "0.2.13",
   "apkUrl": "https://github.com/3CNObT3/StickerBridge-updates/releases/latest/download/StickerBridge.apk",
-  "sha256": "c46a00303e27f5429ab1e3355ed3b45def6b7094aad6b64fe7e3c680afaff411",
+  "sha256": "71a6c4761a3e353b20083bdbd80979684fa430a797fc71f7fc7d82c9bac0fdb9",
   "minSdk": 24,
-  "changelog": "- Extend the animated conversion ladder so full-canvas key frames always fit the 1 MB WhatsApp limit.",
+  "changelog": "- Shrink animated WebP output (lower quality start, method 4, transparent background) so 30-sticker animated packs stay below WhatsApp's total pack size cap.",
   "previous": {
-    "versionName": "0.2.11",
-    "changelog": "- Force full-canvas animated WebP key frames (libwebp kmax=1); WhatsApp rejects sub-rectangle ANMF frames.\n- Add \"Re-encode animated stickers\" action to upgrade existing libraries in place."
+    "versionName": "0.2.12",
+    "changelog": "- Extend the animated conversion ladder so full-canvas key frames always fit the 1 MB WhatsApp limit."
   }
 }
