@@ -1,12 +1,12 @@
 {
-  "versionCode": 8,
-  "versionName": "0.2.6",
+  "versionCode": 9,
+  "versionName": "0.2.7",
   "apkUrl": "https://github.com/3CNObT3/StickerBridge-updates/releases/latest/download/StickerBridge.apk",
-  "sha256": "1397ed4b0b74bf2667b20151acaaef2f6071e1eec9a5fc77b26affde7ff36649",
+  "sha256": "c46a6bb4b42aec78b5846a202f85702b8456de0d623425470603bdb96a431420",
   "minSdk": 24,
-  "changelog": "- Import only actual saved and comment stickers; raw comment photos are ignored.\n- Fixes duplicate tiles and uncropped screenshots in the review grid.",
+  "changelog": "- Import only actual saved and comment stickers; raw comment photos are ignored.\n- New one-file \"Restore backup\" action loads a whole sticker library at once (batch restore).",
   "previous": {
-    "versionName": "0.2.5",
-    "changelog": "- Comment photos are now imported alongside saved and comment stickers.\n- Safer update downloads: size limits, sanitized cache file names, HTTPS checked after redirects, and old cached APKs cleared before downloading.\n- Backup restore validates backup metadata before replacing anything."
+    "versionName": "0.2.6",
+    "changelog": "- Import only actual saved and comment stickers; raw comment photos are ignored.\n- Fixes duplicate tiles and uncropped screenshots in the review grid."
   }
 }
