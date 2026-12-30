@@ -1,12 +1,12 @@
 {
-  "versionCode": 11,
-  "versionName": "0.2.9",
+  "versionCode": 12,
+  "versionName": "0.2.10",
   "apkUrl": "https://github.com/3CNObT3/StickerBridge-updates/releases/latest/download/StickerBridge.apk",
-  "sha256": "9a06ba2be979288a62e8dafc96423c652a519a4af2308dd24242e1286583763f",
+  "sha256": "d847c15bd4af00fbeb113df89b45d3d1b3b209c00f0f4051402947450fe0388a",
   "minSdk": 24,
-  "changelog": "- Restore backup now runs the app's native WhatsApp encoder on imported sticker bytes, so raw source WebP files become compliant 512x512 packs.",
+  "changelog": "- Bump the pack version on Rebuild packs and Restore backup so WhatsApp re-fetches sticker assets instead of reusing a cached rejected pack.",
   "previous": {
-    "versionName": "0.2.8",
-    "changelog": "- Fix the crash when tapping Add to WhatsApp (pass the Activity rather than the Application)."
+    "versionName": "0.2.9",
+    "changelog": "- Restore backup now runs the app's native WhatsApp encoder on imported sticker bytes, so raw source WebP files become compliant 512x512 packs."
   }
 }
